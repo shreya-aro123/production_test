@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Recent Accounts" icon-name="standard:account">
+        <div class="slds-p-around_medium">
+            <template lwc:if={accounts.data}>
+                <template for:each={accounts.data} for:item="acc">
+                    <p key={acc.Id} class="slds-m-bottom_x-small">
+                        <strong>{acc.Name}</strong> - {acc.Industry} ({acc.Rating})
+                    </p>
+                </template>
+            </template>
+            <template lwc:elseif={accounts.error}>
+                <p class="slds-text-color_error">Error loading accounts.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
